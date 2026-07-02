@@ -33,7 +33,7 @@ export default function Login() {
             className="font-serif text-2xl font-semibold text-foreground"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Folio
+            KitapBlog
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Üye Girişi</p>
         </div>

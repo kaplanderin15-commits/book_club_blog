@@ -27,7 +27,7 @@ export default function Navbar() {
               className="font-serif font-semibold text-lg text-foreground tracking-tight group-hover:text-primary transition-colors"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Folio
+              KitapBlog
             </span>
           </Link>
 

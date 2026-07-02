@@ -14,7 +14,7 @@ export default function Footer() {
               className="font-serif font-semibold text-base text-foreground"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Folio
+              KitapBlog
             </span>
           </div>
 

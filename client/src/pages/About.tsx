@@ -22,7 +22,7 @@ export default function About() {
                 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-5"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Folio Hakkında
+                kitapblog Hakkında
               </h1>
               <p className="text-muted-foreground text-lg leading-relaxed">
                 Küçük, özel bir okuma kulübü — kitapların en iyi sohbette anlaşıldığına
@@ -43,13 +43,13 @@ export default function About() {
             </h2>
             <div className="prose-reading space-y-4">
               <p>
-                2023 yılında bir araya geldik; ortak bir inançla: yalnız okumak güzeldir,
+                2026 yılında bir araya geldik; ortak bir inançla: yalnız okumak güzeldir,
                 ama birlikte okumak dönüştürücüdür. Her iki haftada bir — kimi zaman yüz
                 yüze, kimi zaman uzaktan — son buluşmamızdan bu yana okuduğumuz sayfaları
                 tartışmak için oturuyoruz.
               </p>
               <p>
-                Folio, bu sohbetleri yaşatma isteğinden doğdu. Her buluşmanın ardından
+                kitapblog, bu sohbetleri yaşatma isteğinden doğdu. Her buluşmanın ardından
                 içimizden biri bir yansıma yazısı kaleme alıyor — tartışmaları, aklımızda
                 kalan soruları, bizi etkileyen pasajları yakalıyor. Sorumluluğu sırayla
                 paylaşıyoruz; böylece her ses duyuluyor.

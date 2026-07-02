@@ -54,7 +54,7 @@ export default function EditorLayout({ children, title }: EditorLayoutProps) {
             className="font-serif font-semibold text-base text-foreground"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Folio
+            KitapBlog
           </span>
         </Link>
         <p className="text-xs text-muted-foreground mt-1 ml-9">Editör Paneli</p>
