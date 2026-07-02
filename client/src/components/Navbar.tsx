@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 
 const navLinks = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Ana Sayfa" },
   { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "Hakkımızda" },
 ];
 
 export default function Navbar() {
@@ -55,14 +55,14 @@ export default function Navbar() {
                 href="/editor"
                 className="text-sm font-medium px-4 py-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
               >
-                Editor Panel
+                Editör Paneli
               </Link>
             ) : (
               <Link
                 href="/login"
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                Member Login
+                Üye Girişi
               </Link>
             )}
           </div>
@@ -71,7 +71,7 @@ export default function Navbar() {
           <button
             className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label="Menüyü aç/kapat"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -103,7 +103,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="block px-3 py-2.5 text-sm font-medium text-primary hover:bg-secondary rounded-md transition-colors"
                 >
-                  Editor Panel
+                  Editör Paneli
                 </Link>
               ) : (
                 <Link
@@ -111,7 +111,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="block px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground rounded-md transition-colors"
                 >
-                  Member Login
+                  Üye Girişi
                 </Link>
               )}
             </div>

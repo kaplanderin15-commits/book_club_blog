@@ -20,18 +20,18 @@ export default function Footer() {
 
           <nav className="flex items-center gap-6">
             <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Home
+              Ana Sayfa
             </Link>
             <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Blog
             </Link>
             <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              About
+              Hakkımızda
             </Link>
           </nav>
 
           <p className="text-xs text-muted-foreground">
-            A private reading journal &mdash; {new Date().getFullYear()}
+            Özel bir okuma günlüğü &mdash; {new Date().getFullYear()}
           </p>
         </div>
       </div>

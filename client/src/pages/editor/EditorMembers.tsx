@@ -18,7 +18,7 @@ export default function EditorMembers() {
   const updateMutation = trpc.users.updateProfile.useMutation({
     onSuccess: () => {
       utils.users.list.invalidate();
-      toast.success("Profile updated");
+      toast.success("Profil güncellendi");
       setEditingId(null);
     },
     onError: (err) => toast.error(err.message),
@@ -39,18 +39,24 @@ export default function EditorMembers() {
     });
   };
 
+  const roleLabels: Record<string, string> = {
+    admin: "Yönetici",
+    editor: "Editör",
+    user: "Üye",
+  };
+
   return (
-    <EditorLayout title="Members">
+    <EditorLayout title="Üyeler">
       <div className="p-6 md:p-8 max-w-2xl">
         <div className="mb-6">
           <h1
             className="font-serif text-2xl font-semibold text-foreground"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Members
+            Üyeler
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            You can edit your own profile below.
+            Kendi profilini aşağıdan düzenleyebilirsin.
           </p>
         </div>
 
@@ -95,7 +101,7 @@ export default function EditorMembers() {
                         <div className="space-y-3">
                           <div>
                             <label className="block text-xs font-medium text-muted-foreground mb-1">
-                              Name
+                              İsim
                             </label>
                             <input
                               type="text"
@@ -106,7 +112,7 @@ export default function EditorMembers() {
                           </div>
                           <div>
                             <label className="block text-xs font-medium text-muted-foreground mb-1">
-                              Bio
+                              Biyografi
                             </label>
                             <textarea
                               value={bio}
@@ -117,7 +123,7 @@ export default function EditorMembers() {
                           </div>
                           <div>
                             <label className="block text-xs font-medium text-muted-foreground mb-1">
-                              Profile Image URL
+                              Profil Görseli URL
                             </label>
                             <input
                               type="url"
@@ -133,13 +139,13 @@ export default function EditorMembers() {
                               disabled={updateMutation.isPending}
                               className="px-3 py-1.5 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
                             >
-                              Save
+                              Kaydet
                             </button>
                             <button
                               onClick={() => setEditingId(null)}
                               className="px-3 py-1.5 border border-border rounded-md text-sm text-muted-foreground hover:bg-secondary transition-colors"
                             >
-                              Cancel
+                              İptal
                             </button>
                           </div>
                         </div>
@@ -147,13 +153,13 @@ export default function EditorMembers() {
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             <p className="font-medium text-foreground">
-                              {member.name ?? "Unnamed Member"}
+                              {member.name ?? "İsimsiz Üye"}
                             </p>
                             {isMe && (
-                              <span className="text-xs text-primary font-medium">(You)</span>
+                              <span className="text-xs text-primary font-medium">(Sen)</span>
                             )}
                             <span className="text-xs text-muted-foreground capitalize px-1.5 py-0.5 bg-secondary rounded">
-                              {member.role}
+                              {roleLabels[member.role] ?? member.role}
                             </span>
                           </div>
                           {member.bio ? (
@@ -161,14 +167,14 @@ export default function EditorMembers() {
                               {member.bio}
                             </p>
                           ) : (
-                            <p className="text-sm text-muted-foreground/50 italic">No bio yet</p>
+                            <p className="text-sm text-muted-foreground/50 italic">Henüz biyografi yok</p>
                           )}
                           {isMe && (
                             <button
                               onClick={() => startEdit(member)}
                               className="mt-2 text-xs text-primary hover:text-primary/80 transition-colors"
                             >
-                              Edit your profile →
+                              Profilini düzenle →
                             </button>
                           )}
                         </div>

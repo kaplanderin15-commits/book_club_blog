@@ -14,11 +14,11 @@ import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 
 const navItems = [
-  { href: "/editor", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { href: "/editor/posts", label: "All Posts", icon: FileText },
-  { href: "/editor/posts/new", label: "New Post", icon: PenLine },
-  { href: "/editor/books", label: "Books", icon: BookOpen },
-  { href: "/editor/members", label: "Members", icon: Users },
+  { href: "/editor", label: "Gösterge Paneli", icon: LayoutDashboard, exact: true },
+  { href: "/editor/posts", label: "Tüm Yazılar", icon: FileText },
+  { href: "/editor/posts/new", label: "Yeni Yazı", icon: PenLine },
+  { href: "/editor/books", label: "Kitaplar", icon: BookOpen },
+  { href: "/editor/members", label: "Üyeler", icon: Users },
 ];
 
 interface EditorLayoutProps {
@@ -57,7 +57,7 @@ export default function EditorLayout({ children, title }: EditorLayoutProps) {
             Folio
           </span>
         </Link>
-        <p className="text-xs text-muted-foreground mt-1 ml-9">Editor Panel</p>
+        <p className="text-xs text-muted-foreground mt-1 ml-9">Editör Paneli</p>
       </div>
 
       {/* Nav */}
@@ -90,7 +90,7 @@ export default function EditorLayout({ children, title }: EditorLayoutProps) {
             {user?.name?.charAt(0)?.toUpperCase() ?? "?"}
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-foreground truncate">{user?.name ?? "Member"}</p>
+            <p className="text-sm font-medium text-foreground truncate">{user?.name ?? "Üye"}</p>
             <p className="text-xs text-muted-foreground capitalize">{user?.role}</p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function EditorLayout({ children, title }: EditorLayoutProps) {
           className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
         >
           <LogOut className="w-4 h-4" />
-          Sign Out
+          Çıkış Yap
         </button>
       </div>
     </div>

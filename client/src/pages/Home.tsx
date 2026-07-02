@@ -23,24 +23,24 @@ export default function Home() {
           <div className="container py-20 md:py-28">
             <div className="max-w-2xl animate-fade-up">
               <p className="text-xs font-medium uppercase tracking-widest text-primary mb-5">
-                A Private Reading Journal
+                Özel Bir Okuma Günlüğü
               </p>
               <h1
                 className="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground leading-tight mb-6"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Where Books Become{" "}
-                <span className="italic text-primary">Conversations</span>
+                Kitapların{" "}
+                <span className="italic text-primary">Sohbete</span> Dönüştüğü Yer
               </h1>
               <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-xl">
-                Four readers. Biweekly meetings. One shared space for thoughts, analyses,
-                and the quiet pleasure of reading together.
+                Dört okuyucu. İki haftada bir buluşma. Düşünceler, analizler ve birlikte
+                okuma keyfi için ortak bir alan.
               </p>
               <Link
                 href="/blog"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
               >
-                Read Our Posts
+                Yazılarımızı Oku
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -57,7 +57,7 @@ export default function Home() {
                     <BookOpen className="w-4 h-4 text-primary" />
                   </div>
                   <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                    Currently Reading
+                    Şu An Okunuyor
                   </span>
                 </div>
                 <div className="sm:ml-2">
@@ -68,7 +68,7 @@ export default function Home() {
                     {currentBook.title}
                   </span>
                   <span className="text-muted-foreground text-sm ml-2">
-                    by {currentBook.author}
+                    — {currentBook.author}
                   </span>
                 </div>
               </div>
@@ -88,7 +88,7 @@ export default function Home() {
                 className="font-serif text-2xl font-semibold text-foreground"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Latest Post
+                Son Yazı
               </h2>
             </div>
             <FeaturedPostCard post={featuredPost} />
@@ -97,7 +97,7 @@ export default function Home() {
           <section className="container py-16">
             <div className="text-center py-20">
               <BookOpen className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <p className="text-muted-foreground">No posts yet. Check back soon.</p>
+              <p className="text-muted-foreground">Henüz yazı yok. Yakında görüşürüz.</p>
             </div>
           </section>
         )}
@@ -110,13 +110,13 @@ export default function Home() {
                 className="font-serif text-2xl font-semibold text-foreground"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                More Reading Notes
+                Diğer Okuma Notları
               </h2>
               <Link
                 href="/blog"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
               >
-                View all <ArrowRight className="w-3.5 h-3.5" />
+                Tümünü gör <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -138,18 +138,18 @@ export default function Home() {
                 className="font-serif text-2xl font-semibold text-foreground mb-4"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                About Our Club
+                Kulübümüz Hakkında
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                We are four friends who meet every two weeks to discuss what we've read.
-                After each meeting, one of us writes a reflection — capturing the ideas,
-                questions, and moments that stayed with us.
+                Her iki haftada bir bir araya gelen dört arkadaşız. Her buluşmanın ardından
+                içimizden biri bir yansıma yazısı kaleme alıyor — aklımızda kalan fikirleri,
+                soruları ve anları yakalıyor.
               </p>
               <Link
                 href="/about"
                 className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
               >
-                Learn more about us <ArrowRight className="w-3.5 h-3.5" />
+                Bizi daha yakından tanıyın <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>

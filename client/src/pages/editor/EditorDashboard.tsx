@@ -18,7 +18,7 @@ export default function EditorDashboard() {
   const nextBook = books?.find((b) => b.id === nextCycle?.bookId);
 
   return (
-    <EditorLayout title="Dashboard">
+    <EditorLayout title="Gösterge Paneli">
       <div className="p-6 md:p-8 max-w-4xl">
         {/* Welcome */}
         <div className="mb-8">
@@ -26,10 +26,10 @@ export default function EditorDashboard() {
             className="font-serif text-2xl md:text-3xl font-semibold text-foreground mb-1"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Welcome back, {user?.name?.split(" ")[0] ?? "Member"}
+            Hoş geldin, {user?.name?.split(" ")[0] ?? "Üye"}
           </h1>
           <p className="text-muted-foreground text-sm">
-            Here's what's happening with the club.
+            Kulüpte neler oluyor, bir göz at.
           </p>
         </div>
 
@@ -37,28 +37,28 @@ export default function EditorDashboard() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {[
             {
-              label: "Published",
+              label: "Yayımlanan",
               value: publishedCount,
               icon: FileText,
               color: "text-green-600",
               bg: "bg-green-50",
             },
             {
-              label: "Drafts",
+              label: "Taslaklar",
               value: draftCount,
               icon: Clock,
               color: "text-amber-600",
               bg: "bg-amber-50",
             },
             {
-              label: "Books",
+              label: "Kitaplar",
               value: books?.length ?? 0,
               icon: BookOpen,
               color: "text-primary",
               bg: "bg-primary/10",
             },
             {
-              label: "Members",
+              label: "Üyeler",
               value: editors?.length ?? 0,
               icon: Users,
               color: "text-blue-600",
@@ -85,24 +85,24 @@ export default function EditorDashboard() {
               className="font-serif text-lg font-semibold text-foreground mb-4"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Next Up
+              Sıradaki Buluşma
             </h2>
             <div className="grid sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                  Writer
+                  Yazacak Üye
                 </p>
                 <p className="font-medium text-foreground">
-                  {nextAuthor?.name ?? "Unassigned"}
+                  {nextAuthor?.name ?? "Atanmadı"}
                   {nextAuthor?.id === user?.id && (
-                    <span className="ml-2 text-xs text-primary font-normal">(You!)</span>
+                    <span className="ml-2 text-xs text-primary font-normal">(Sen!)</span>
                   )}
                 </p>
               </div>
               {nextBook && (
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    Book
+                    Kitap
                   </p>
                   <p className="font-medium text-foreground">{nextBook.title}</p>
                 </div>
@@ -110,7 +110,7 @@ export default function EditorDashboard() {
               {nextCycle.readingRange && (
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    Reading Range
+                    Okuma Aralığı
                   </p>
                   <p className="font-medium text-foreground">{nextCycle.readingRange}</p>
                 </div>
@@ -118,10 +118,10 @@ export default function EditorDashboard() {
               {nextCycle.meetingDate && (
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    Meeting Date
+                    Buluşma Tarihi
                   </p>
                   <p className="font-medium text-foreground">
-                    {new Date(nextCycle.meetingDate).toLocaleDateString("en-US", {
+                    {new Date(nextCycle.meetingDate).toLocaleDateString("tr-TR", {
                       weekday: "long",
                       year: "numeric",
                       month: "long",
@@ -133,10 +133,10 @@ export default function EditorDashboard() {
               {nextCycle.plannedPublishDate && (
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                    Planned Publish
+                    Planlanan Yayın
                   </p>
                   <p className="font-medium text-foreground">
-                    {new Date(nextCycle.plannedPublishDate).toLocaleDateString("en-US", {
+                    {new Date(nextCycle.plannedPublishDate).toLocaleDateString("tr-TR", {
                       year: "numeric",
                       month: "long",
                       day: "numeric",
@@ -146,7 +146,7 @@ export default function EditorDashboard() {
               )}
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                  Status
+                  Durum
                 </p>
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
@@ -157,7 +157,11 @@ export default function EditorDashboard() {
                       : "bg-secondary text-muted-foreground"
                   }`}
                 >
-                  {nextCycle.status.charAt(0).toUpperCase() + nextCycle.status.slice(1)}
+                  {nextCycle.status === "published"
+                    ? "Yayımlandı"
+                    : nextCycle.status === "draft"
+                    ? "Taslak"
+                    : nextCycle.status.charAt(0).toUpperCase() + nextCycle.status.slice(1)}
                 </span>
               </div>
             </div>
@@ -171,7 +175,7 @@ export default function EditorDashboard() {
               className="font-serif text-lg font-semibold text-foreground mb-3"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Currently Reading
+              Şu An Okunuyor
             </h2>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -179,7 +183,7 @@ export default function EditorDashboard() {
               </div>
               <div>
                 <p className="font-medium text-foreground">{currentBook.title}</p>
-                <p className="text-sm text-muted-foreground">by {currentBook.author}</p>
+                <p className="text-sm text-muted-foreground">— {currentBook.author}</p>
               </div>
             </div>
           </div>
@@ -191,7 +195,7 @@ export default function EditorDashboard() {
             className="font-serif text-lg font-semibold text-foreground mb-4"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Quick Actions
+            Hızlı İşlemler
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
             <Link
@@ -203,9 +207,9 @@ export default function EditorDashboard() {
               </div>
               <div>
                 <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                  Write New Post
+                  Yeni Yazı Yaz
                 </p>
-                <p className="text-xs text-muted-foreground">Start a new blog entry</p>
+                <p className="text-xs text-muted-foreground">Yeni bir blog yazısı başlat</p>
               </div>
             </Link>
             <Link
@@ -217,9 +221,9 @@ export default function EditorDashboard() {
               </div>
               <div>
                 <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                  Manage Posts
+                  Yazıları Yönet
                 </p>
-                <p className="text-xs text-muted-foreground">View drafts and published posts</p>
+                <p className="text-xs text-muted-foreground">Taslakları ve yayımlananları görüntüle</p>
               </div>
             </Link>
           </div>

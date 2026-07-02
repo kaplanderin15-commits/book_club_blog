@@ -77,7 +77,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
     onSuccess: (data) => {
       utils.posts.listAll.invalidate();
       utils.posts.listPublished.invalidate();
-      toast.success("Post saved!");
+      toast.success("Yazı kaydedildi!");
       navigate(`/editor/posts/${data.id}/edit`);
     },
     onError: (err) => toast.error(err.message),
@@ -88,7 +88,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
       utils.posts.listAll.invalidate();
       utils.posts.listPublished.invalidate();
       if (postId) utils.posts.byId.invalidate({ id: postId });
-      toast.success("Post updated!");
+      toast.success("Yazı güncellendi!");
     },
     onError: (err) => toast.error(err.message),
   });
@@ -113,7 +113,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
     };
 
     if (!title.trim()) {
-      toast.error("Title is required");
+      toast.error("Başlık zorunludur");
       return;
     }
 
@@ -153,16 +153,16 @@ export default function PostEditor({ postId }: PostEditorProps) {
 
   if (isEditing && postLoading) {
     return (
-      <EditorLayout title="Edit Post">
+      <EditorLayout title="Yazıyı Düzenle">
         <div className="p-8 flex items-center justify-center">
-          <div className="text-muted-foreground">Loading post...</div>
+          <div className="text-muted-foreground">Yazı yükleniyor...</div>
         </div>
       </EditorLayout>
     );
   }
 
   return (
-    <EditorLayout title={isEditing ? "Edit Post" : "New Post"}>
+    <EditorLayout title={isEditing ? "Yazıyı Düzenle" : "Yeni Yazı"}>
       <div className="p-4 md:p-6">
         {/* Top bar */}
         <div className="flex items-center justify-between mb-6 gap-3 flex-wrap">
@@ -171,13 +171,13 @@ export default function PostEditor({ postId }: PostEditorProps) {
             className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            All Posts
+            Tüm Yazılar
           </Link>
           <div className="flex items-center gap-2">
             {content && (
               <span className="text-xs text-muted-foreground flex items-center gap-1">
                 <Clock className="w-3 h-3" />
-                ~{readingTime} min read
+                ~{readingTime} dk okuma
               </span>
             )}
             <span
@@ -187,7 +187,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
                   : "bg-amber-100 text-amber-700"
               }`}
             >
-              {status}
+              {status === "published" ? "Yayımlandı" : "Taslak"}
             </span>
             <button
               onClick={() => handleSave("draft")}
@@ -195,7 +195,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-border rounded-md hover:bg-secondary transition-colors disabled:opacity-50"
             >
               <Save className="w-3.5 h-3.5" />
-              Save Draft
+              Taslak Kaydet
             </button>
             <button
               onClick={() => handleSave("published")}
@@ -203,7 +203,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors disabled:opacity-50"
             >
               <Globe className="w-3.5 h-3.5" />
-              {status === "published" ? "Update" : "Publish"}
+              {status === "published" ? "Güncelle" : "Yayımla"}
             </button>
             {isEditing && existingPost?.status === "published" && (
               <a
@@ -213,7 +213,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
                 className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-border rounded-md hover:bg-secondary transition-colors"
               >
                 <Eye className="w-3.5 h-3.5" />
-                View
+                Görüntüle
               </a>
             )}
           </div>
@@ -226,7 +226,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             <div>
               <input
                 type="text"
-                placeholder="Post title..."
+                placeholder="Yazı başlığı..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="w-full text-2xl md:text-3xl font-serif font-semibold bg-transparent border-0 border-b border-border focus:outline-none focus:border-primary pb-3 placeholder:text-muted-foreground/50 text-foreground"
@@ -238,7 +238,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             <div>
               <input
                 type="text"
-                placeholder="Subtitle (optional)..."
+                placeholder="Alt başlık (isteğe bağlı)..."
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 className="w-full text-lg font-serif italic bg-transparent border-0 border-b border-border/50 focus:outline-none focus:border-primary pb-2 placeholder:text-muted-foreground/40 text-muted-foreground"
@@ -260,10 +260,10 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Excerpt */}
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                Excerpt
+                Özet
               </label>
               <textarea
-                placeholder="A short summary shown in post cards..."
+                placeholder="Yazı kartlarında gösterilecek kısa bir özet..."
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value)}
                 rows={3}
@@ -274,7 +274,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Quotes */}
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                Notable Quotes
+                Dikkat Çekici Alıntılar
               </label>
               <div className="space-y-2 mb-2">
                 {quotes.map((q, i) => (
@@ -294,7 +294,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Add a quote..."
+                  placeholder="Alıntı ekle..."
                   value={quotesInput}
                   onChange={(e) => setQuotesInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addQuote())}
@@ -304,7 +304,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
                   onClick={addQuote}
                   className="px-3 py-2 text-sm bg-secondary text-muted-foreground hover:text-foreground rounded-md transition-colors"
                 >
-                  Add
+                  Ekle
                 </button>
               </div>
             </div>
@@ -312,7 +312,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Discussion Questions */}
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                Discussion Questions
+                Tartışma Soruları
               </label>
               <div className="space-y-2 mb-2">
                 {discussionQuestions.map((q, i) => (
@@ -335,7 +335,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Add a discussion question..."
+                  placeholder="Tartışma sorusu ekle..."
                   value={dqInput}
                   onChange={(e) => setDqInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addDQ())}
@@ -345,7 +345,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
                   onClick={addDQ}
                   className="px-3 py-2 text-sm bg-secondary text-muted-foreground hover:text-foreground rounded-md transition-colors"
                 >
-                  Add
+                  Ekle
                 </button>
               </div>
             </div>
@@ -353,7 +353,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Key Takeaways */}
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                Key Takeaways
+                Önemli Çıkarımlar
               </label>
               <div className="space-y-2 mb-2">
                 {keyTakeaways.map((k, i) => (
@@ -372,7 +372,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Add a key takeaway..."
+                  placeholder="Önemli çıkarım ekle..."
                   value={ktInput}
                   onChange={(e) => setKtInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addKT())}
@@ -382,7 +382,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
                   onClick={addKT}
                   className="px-3 py-2 text-sm bg-secondary text-muted-foreground hover:text-foreground rounded-md transition-colors"
                 >
-                  Add
+                  Ekle
                 </button>
               </div>
             </div>
@@ -393,7 +393,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Cover image */}
             <div className="bg-card border border-border rounded-xl p-4">
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
-                Cover Image URL
+                Kapak Görseli URL
               </label>
               <input
                 type="url"
@@ -406,7 +406,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
                 <div className="mt-3 rounded-lg overflow-hidden aspect-video bg-muted">
                   <img
                     src={coverImage}
-                    alt="Cover preview"
+                    alt="Kapak önizleme"
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       (e.target as HTMLImageElement).style.display = "none";
@@ -420,14 +420,14 @@ export default function PostEditor({ postId }: PostEditorProps) {
             <div className="bg-card border border-border rounded-xl p-4">
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
                 <BookOpen className="w-3 h-3 inline mr-1" />
-                Book
+                Kitap
               </label>
               <select
                 value={bookId ?? ""}
                 onChange={(e) => setBookId(e.target.value ? Number(e.target.value) : null)}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 text-foreground"
               >
-                <option value="">No book selected</option>
+                <option value="">Kitap seçilmedi</option>
                 {books?.map((b) => (
                   <option key={b.id} value={b.id}>
                     {b.title}
@@ -436,7 +436,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               </select>
               <input
                 type="text"
-                placeholder="Reading range (e.g. Ch. 1–5)"
+                placeholder="Okuma aralığı (örn. Bölüm 1–5)"
                 value={readingRange}
                 onChange={(e) => setReadingRange(e.target.value)}
                 className="w-full mt-2 px-3 py-2 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 placeholder:text-muted-foreground/50"
@@ -446,7 +446,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Meeting date */}
             <div className="bg-card border border-border rounded-xl p-4">
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
-                Meeting Date
+                Buluşma Tarihi
               </label>
               <input
                 type="date"
@@ -459,11 +459,11 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* Category */}
             <div className="bg-card border border-border rounded-xl p-4">
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
-                Category
+                Kategori
               </label>
               <input
                 type="text"
-                placeholder="e.g. Analysis, Reflection..."
+                placeholder="örn. Analiz, Yansıma..."
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 placeholder:text-muted-foreground/50"
@@ -474,7 +474,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
             <div className="bg-card border border-border rounded-xl p-4">
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
                 <Tag className="w-3 h-3 inline mr-1" />
-                Tags
+                Etiketler
               </label>
               <div className="flex flex-wrap gap-1.5 mb-2">
                 {tags.map((tag) => (
@@ -495,7 +495,7 @@ export default function PostEditor({ postId }: PostEditorProps) {
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Add tag..."
+                  placeholder="Etiket ekle..."
                   value={tagsInput}
                   onChange={(e) => setTagsInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addTag())}
@@ -513,17 +513,17 @@ export default function PostEditor({ postId }: PostEditorProps) {
             {/* SEO */}
             <div className="bg-card border border-border rounded-xl p-4">
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
-                Meta Description (SEO)
+                Meta Açıklama (SEO)
               </label>
               <textarea
-                placeholder="Short description for search engines..."
+                placeholder="Arama motorları için kısa açıklama..."
                 value={metaDescription}
                 onChange={(e) => setMetaDescription(e.target.value)}
                 rows={3}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 placeholder:text-muted-foreground/50 resize-none"
               />
               <p className="text-xs text-muted-foreground mt-1">
-                {metaDescription.length}/160 characters
+                {metaDescription.length}/160 karakter
               </p>
             </div>
           </div>

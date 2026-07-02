@@ -33,7 +33,7 @@ export default function EditorBooks() {
     onSuccess: () => {
       utils.books.list.invalidate();
       utils.books.current.invalidate();
-      toast.success("Book added");
+      toast.success("Kitap eklendi");
       setShowForm(false);
       setForm(emptyForm);
     },
@@ -44,7 +44,7 @@ export default function EditorBooks() {
     onSuccess: () => {
       utils.books.list.invalidate();
       utils.books.current.invalidate();
-      toast.success("Book updated");
+      toast.success("Kitap güncellendi");
       setEditingId(null);
       setForm(emptyForm);
     },
@@ -53,7 +53,7 @@ export default function EditorBooks() {
 
   const handleSubmit = () => {
     if (!form.title.trim() || !form.author.trim()) {
-      toast.error("Title and author are required");
+      toast.error("Başlık ve yazar zorunludur");
       return;
     }
     const data = {
@@ -96,8 +96,14 @@ export default function EditorBooks() {
     completed: "bg-blue-50 text-blue-700",
   };
 
+  const statusLabels = {
+    reading: "Okunuyor",
+    upcoming: "Yaklaşan",
+    completed: "Tamamlandı",
+  };
+
   return (
-    <EditorLayout title="Books">
+    <EditorLayout title="Kitaplar">
       <div className="p-6 md:p-8 max-w-3xl">
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -105,10 +111,10 @@ export default function EditorBooks() {
               className="font-serif text-2xl font-semibold text-foreground"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Books
+              Kitaplar
             </h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Manage the reading list
+              Okuma listesini yönet
             </p>
           </div>
           {!showForm && (
@@ -117,7 +123,7 @@ export default function EditorBooks() {
               className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Add Book
+              Kitap Ekle
             </button>
           )}
         </div>
@@ -130,7 +136,7 @@ export default function EditorBooks() {
                 className="font-serif font-semibold text-foreground"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                {editingId ? "Edit Book" : "Add New Book"}
+                {editingId ? "Kitabı Düzenle" : "Yeni Kitap Ekle"}
               </h2>
               <button onClick={cancelForm} className="text-muted-foreground hover:text-foreground">
                 <X className="w-4 h-4" />
@@ -139,7 +145,7 @@ export default function EditorBooks() {
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                  Title *
+                  Başlık *
                 </label>
                 <input
                   type="text"
@@ -150,7 +156,7 @@ export default function EditorBooks() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                  Author *
+                  Yazar *
                 </label>
                 <input
                   type="text"
@@ -161,7 +167,7 @@ export default function EditorBooks() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                  Cover Image URL
+                  Kapak Görseli URL
                 </label>
                 <input
                   type="url"
@@ -173,7 +179,7 @@ export default function EditorBooks() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                  Total Pages
+                  Toplam Sayfa
                 </label>
                 <input
                   type="number"
@@ -184,7 +190,7 @@ export default function EditorBooks() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                  Status
+                  Durum
                 </label>
                 <select
                   value={form.currentReadingStatus}
@@ -196,14 +202,14 @@ export default function EditorBooks() {
                   }
                   className="w-full px-3 py-2 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50"
                 >
-                  <option value="upcoming">Upcoming</option>
-                  <option value="reading">Currently Reading</option>
-                  <option value="completed">Completed</option>
+                  <option value="upcoming">Yaklaşan</option>
+                  <option value="reading">Şu An Okunuyor</option>
+                  <option value="completed">Tamamlandı</option>
                 </select>
               </div>
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium text-muted-foreground mb-1.5">
-                  Description
+                  Açıklama
                 </label>
                 <textarea
                   value={form.description}
@@ -219,13 +225,13 @@ export default function EditorBooks() {
                 disabled={createMutation.isPending || updateMutation.isPending}
                 className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
               >
-                {editingId ? "Update" : "Add Book"}
+                {editingId ? "Güncelle" : "Kitap Ekle"}
               </button>
               <button
                 onClick={cancelForm}
                 className="px-4 py-2 border border-border rounded-md text-sm font-medium text-muted-foreground hover:bg-secondary transition-colors"
               >
-                Cancel
+                İptal
               </button>
             </div>
           </div>
@@ -241,7 +247,7 @@ export default function EditorBooks() {
         ) : books?.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-border rounded-xl">
             <BookOpen className="w-10 h-10 text-muted-foreground/30 mx-auto mb-3" />
-            <p className="text-muted-foreground">No books yet. Add your first book.</p>
+            <p className="text-muted-foreground">Henüz kitap yok. İlk kitabı ekle.</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -268,9 +274,9 @@ export default function EditorBooks() {
                   >
                     {book.title}
                   </p>
-                  <p className="text-sm text-muted-foreground">by {book.author}</p>
+                  <p className="text-sm text-muted-foreground">— {book.author}</p>
                   {book.totalPages && (
-                    <p className="text-xs text-muted-foreground">{book.totalPages} pages</p>
+                    <p className="text-xs text-muted-foreground">{book.totalPages} sayfa</p>
                   )}
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
@@ -279,9 +285,7 @@ export default function EditorBooks() {
                       statusColors[book.currentReadingStatus]
                     }`}
                   >
-                    {book.currentReadingStatus === "reading"
-                      ? "Reading"
-                      : book.currentReadingStatus}
+                    {statusLabels[book.currentReadingStatus]}
                   </span>
                   <button
                     onClick={() => startEdit(book)}

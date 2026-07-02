@@ -44,16 +44,16 @@ export default function BlogPost() {
               className="font-serif text-2xl font-semibold text-foreground mb-2"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Post Not Found
+              Yazı Bulunamadı
             </h1>
             <p className="text-muted-foreground mb-6">
-              This post doesn't exist or has been removed.
+              Bu yazı mevcut değil ya da kaldırılmış.
             </p>
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" /> Back to Blog
+              <ArrowLeft className="w-4 h-4" /> Bloga Dön
             </Link>
           </div>
         </main>
@@ -72,7 +72,7 @@ export default function BlogPost() {
     currentIndex < publishedPosts.length - 1 ? publishedPosts[currentIndex + 1] : null;
 
   const formattedDate = post.publishDate
-    ? new Date(post.publishDate).toLocaleDateString("en-US", {
+    ? new Date(post.publishDate).toLocaleDateString("tr-TR", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -80,7 +80,7 @@ export default function BlogPost() {
     : null;
 
   const meetingDateFormatted = post.meetingDate
-    ? new Date(post.meetingDate).toLocaleDateString("en-US", {
+    ? new Date(post.meetingDate).toLocaleDateString("tr-TR", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -110,7 +110,7 @@ export default function BlogPost() {
             href="/blog"
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> All Posts
+            <ArrowLeft className="w-3.5 h-3.5" /> Tüm Yazılar
           </Link>
 
           {/* Book label */}
@@ -118,7 +118,7 @@ export default function BlogPost() {
             <div className="flex items-center gap-2 mb-5">
               <BookOpen className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium text-primary">{book.title}</span>
-              <span className="text-muted-foreground text-sm">by {book.author}</span>
+              <span className="text-muted-foreground text-sm">— {book.author}</span>
               {post.readingRange && (
                 <>
                   <span className="text-muted-foreground text-sm">·</span>
@@ -169,12 +169,12 @@ export default function BlogPost() {
             {post.readingTimeMinutes && (
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                {post.readingTimeMinutes} min read
+                {post.readingTimeMinutes} dk okuma
               </span>
             )}
             {meetingDateFormatted && (
               <span className="text-xs bg-secondary px-2.5 py-1 rounded-full">
-                Meeting: {meetingDateFormatted}
+                Buluşma: {meetingDateFormatted}
               </span>
             )}
           </div>
@@ -215,7 +215,7 @@ export default function BlogPost() {
                 className="font-serif text-xl font-semibold text-foreground mb-5"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Notable Quotes
+                Dikkat Çekici Alıntılar
               </h3>
               <div className="space-y-4">
                 {post.quotes.map((quote: string, i: number) => (
@@ -238,7 +238,7 @@ export default function BlogPost() {
                 className="font-serif text-xl font-semibold text-foreground mb-4"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Discussion Questions
+                Tartışma Soruları
               </h3>
               <ol className="space-y-3">
                 {post.discussionQuestions.map((q: string, i: number) => (
@@ -258,7 +258,7 @@ export default function BlogPost() {
                 className="font-serif text-xl font-semibold text-foreground mb-4"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Key Takeaways
+                Önemli Çıkarımlar
               </h3>
               <ul className="space-y-2">
                 {post.keyTakeaways.map((item: string, i: number) => (
@@ -300,7 +300,7 @@ export default function BlogPost() {
                     className="group flex flex-col gap-1 text-left"
                   >
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      <ArrowLeft className="w-3 h-3" /> Previous
+                      <ArrowLeft className="w-3 h-3" />                   Önceki
                     </span>
                     <span
                       className="font-serif text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2"
@@ -318,7 +318,7 @@ export default function BlogPost() {
                     className="group flex flex-col gap-1 items-end"
                   >
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      Next <ArrowRight className="w-3 h-3" />
+                      Sonraki <ArrowRight className="w-3 h-3" />
                     </span>
                     <span
                       className="font-serif text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2"

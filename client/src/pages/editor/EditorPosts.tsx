@@ -15,21 +15,21 @@ export default function EditorPosts() {
   const publishMutation = trpc.posts.publish.useMutation({
     onSuccess: () => {
       utils.posts.listAll.invalidate();
-      toast.success("Post published successfully");
+      toast.success("Yazı yayımlandı");
     },
   });
 
   const unpublishMutation = trpc.posts.unpublish.useMutation({
     onSuccess: () => {
       utils.posts.listAll.invalidate();
-      toast.success("Post moved to drafts");
+      toast.success("Yazı taslağa alındı");
     },
   });
 
   const deleteMutation = trpc.posts.delete.useMutation({
     onSuccess: () => {
       utils.posts.listAll.invalidate();
-      toast.success("Post deleted");
+      toast.success("Yazı silindi");
     },
   });
 
@@ -40,13 +40,19 @@ export default function EditorPosts() {
   });
 
   const handleDelete = (id: number, title: string) => {
-    if (confirm(`Delete "${title}"? This cannot be undone.`)) {
+    if (confirm(`"${title}" silinsin mi? Bu işlem geri alınamaz.`)) {
       deleteMutation.mutate({ id });
     }
   };
 
+  const filterLabels: Record<"all" | "draft" | "published", string> = {
+    all: "Tümü",
+    published: "Yayımlanan",
+    draft: "Taslak",
+  };
+
   return (
-    <EditorLayout title="All Posts">
+    <EditorLayout title="Tüm Yazılar">
       <div className="p-6 md:p-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -55,10 +61,10 @@ export default function EditorPosts() {
               className="font-serif text-2xl font-semibold text-foreground"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Posts
+              Yazılar
             </h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              {posts?.length ?? 0} total
+              Toplam {posts?.length ?? 0} yazı
             </p>
           </div>
           <Link
@@ -66,7 +72,7 @@ export default function EditorPosts() {
             className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
           >
             <Plus className="w-4 h-4" />
-            New Post
+            Yeni Yazı
           </Link>
         </div>
 
@@ -76,13 +82,13 @@ export default function EditorPosts() {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors capitalize ${
+              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 filter === f
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {f}
+              {filterLabels[f]}
             </button>
           ))}
         </div>
@@ -96,12 +102,12 @@ export default function EditorPosts() {
           </div>
         ) : filteredPosts?.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-border rounded-xl">
-            <p className="text-muted-foreground mb-3">No posts yet</p>
+            <p className="text-muted-foreground mb-3">Henüz yazı yok</p>
             <Link
               href="/editor/posts/new"
               className="text-sm text-primary hover:text-primary/80 transition-colors"
             >
-              Write your first post →
+              İlk yazını yaz →
             </Link>
           </div>
         ) : (
@@ -110,19 +116,19 @@ export default function EditorPosts() {
               <thead>
                 <tr className="border-b border-border bg-secondary/50">
                   <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                    Title
+                    Başlık
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide hidden sm:table-cell">
-                    Author
+                    Yazar
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide hidden md:table-cell">
-                    Book
+                    Kitap
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                    Status
+                    Durum
                   </th>
                   <th className="text-left px-4 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wide hidden lg:table-cell">
-                    Date
+                    Tarih
                   </th>
                   <th className="px-4 py-3" />
                 </tr>
@@ -146,7 +152,7 @@ export default function EditorPosts() {
                           {post.readingTimeMinutes ? (
                             <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                               <Clock className="w-3 h-3" />
-                              {post.readingTimeMinutes} min read
+                              {post.readingTimeMinutes} dk okuma
                             </p>
                           ) : null}
                         </div>
@@ -174,13 +180,13 @@ export default function EditorPosts() {
                           ) : (
                             <Clock className="w-2.5 h-2.5" />
                           )}
-                          {post.status}
+                          {post.status === "published" ? "Yayımlandı" : "Taslak"}
                         </span>
                       </td>
                       <td className="px-4 py-3 hidden lg:table-cell">
                         <span className="text-xs text-muted-foreground flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
-                          {new Date(date).toLocaleDateString("en-US", {
+                          {new Date(date).toLocaleDateString("tr-TR", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
@@ -195,7 +201,7 @@ export default function EditorPosts() {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded"
-                              title="View"
+                              title="Görüntüle"
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </a>
@@ -203,7 +209,7 @@ export default function EditorPosts() {
                           <Link
                             href={`/editor/posts/${post.id}/edit`}
                             className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded"
-                            title="Edit"
+                            title="Düzenle"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </Link>
@@ -211,23 +217,23 @@ export default function EditorPosts() {
                             <button
                               onClick={() => publishMutation.mutate({ id: post.id })}
                               className="px-2.5 py-1 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded transition-colors"
-                              title="Publish"
+                              title="Yayımla"
                             >
-                              Publish
+                              Yayımla
                             </button>
                           ) : (
                             <button
                               onClick={() => unpublishMutation.mutate({ id: post.id })}
                               className="px-2.5 py-1 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded transition-colors"
-                              title="Unpublish"
+                              title="Taslağa Al"
                             >
-                              Unpublish
+                              Taslağa Al
                             </button>
                           )}
                           <button
                             onClick={() => handleDelete(post.id, post.title)}
                             className="p-1.5 text-muted-foreground hover:text-destructive transition-colors rounded"
-                            title="Delete"
+                            title="Sil"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

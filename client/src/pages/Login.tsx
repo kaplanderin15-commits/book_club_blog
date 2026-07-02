@@ -35,7 +35,7 @@ export default function Login() {
           >
             Folio
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">Member Access</p>
+          <p className="text-sm text-muted-foreground mt-1">Üye Girişi</p>
         </div>
 
         {/* Card */}
@@ -46,21 +46,21 @@ export default function Login() {
               className="font-serif text-lg font-semibold text-foreground"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Sign In
+              Giriş Yap
             </h2>
           </div>
 
           {errorParam === "not_invited" && (
             <div className="mb-5 p-3 rounded-md bg-destructive/10 border border-destructive/20">
               <p className="text-sm text-destructive">
-                Your account is not registered as a club member. Access is by invitation only.
+                Hesabınız kulüp üyesi olarak kayıtlı değil. Erişim yalnızca davet ile mümkündür.
               </p>
             </div>
           )}
 
           <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-            This platform is private and accessible only to the four book club members.
-            Sign in with your Manus account to access the editor panel.
+            Bu platform özeldir ve yalnızca dört kitap kulübü üyesine açıktır.
+            Editör paneline erişmek için Manus hesabınızla giriş yapın.
           </p>
 
           <button
@@ -68,12 +68,12 @@ export default function Login() {
             disabled={loading}
             className="w-full py-3 px-4 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Loading..." : "Sign In with Manus"}
+            {loading ? "Yükleniyor..." : "Manus ile Giriş Yap"}
           </button>
 
           <div className="mt-6 pt-6 border-t border-border">
             <p className="text-xs text-muted-foreground text-center">
-              No public registration available. Access is by invitation only.
+              Açık kayıt mevcut değildir. Erişim yalnızca davet ile mümkündür.
             </p>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function Login() {
             href="/"
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            ← Back to site
+            ← Siteye Dön
           </a>
         </div>
       </div>

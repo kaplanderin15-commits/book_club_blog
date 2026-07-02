@@ -31,7 +31,7 @@ export default function PostCard({
   featured = false,
 }: PostCardProps) {
   const formattedDate = publishDate
-    ? new Date(publishDate).toLocaleDateString("en-US", {
+    ? new Date(publishDate).toLocaleDateString("tr-TR", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -97,7 +97,7 @@ export default function PostCard({
               {readingTimeMinutes && (
                 <span className="flex items-center gap-1">
                   <Clock className="w-3 h-3" />
-                  {readingTimeMinutes} min read
+                  {readingTimeMinutes} dk okuma
                 </span>
               )}
             </div>
@@ -175,7 +175,7 @@ export default function PostCard({
             {readingTimeMinutes && (
               <span className="flex items-center gap-1">
                 <Clock className="w-3 h-3" />
-                {readingTimeMinutes} min
+                {readingTimeMinutes} dk
               </span>
             )}
           </div>

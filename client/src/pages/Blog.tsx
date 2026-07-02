@@ -60,16 +60,16 @@ export default function Blog() {
         <section className="border-b border-border">
           <div className="container py-14">
             <p className="text-xs font-medium uppercase tracking-widest text-primary mb-3">
-              Reading Notes
+              Okuma Notları
             </p>
             <h1
               className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-4"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              The Blog
+              Blog
             </h1>
             <p className="text-muted-foreground text-base max-w-lg">
-              Reflections, analyses, and discussions from our biweekly reading sessions.
+              İki haftada bir gerçekleştirdiğimiz okuma oturumlarından yansımalar, analizler ve tartışmalar.
             </p>
           </div>
         </section>
@@ -83,7 +83,7 @@ export default function Blog() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Search posts..."
+                  placeholder="Yazılarda ara..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 text-sm bg-background border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary/50 placeholder:text-muted-foreground"
@@ -99,7 +99,7 @@ export default function Blog() {
                   }
                   className="text-sm bg-background border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary/50 text-muted-foreground"
                 >
-                  <option value="">All Authors</option>
+                  <option value="">Tüm Yazarlar</option>
                   {editors.map((e) => (
                     <option key={e.id} value={e.id}>
                       {e.name}
@@ -117,7 +117,7 @@ export default function Blog() {
                   }
                   className="text-sm bg-background border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary/50 text-muted-foreground"
                 >
-                  <option value="">All Books</option>
+                  <option value="">Tüm Kitaplar</option>
                   {books.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.title}
@@ -133,7 +133,7 @@ export default function Blog() {
                   onChange={(e) => setSelectedTag(e.target.value || null)}
                   className="text-sm bg-background border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary/50 text-muted-foreground"
                 >
-                  <option value="">All Tags</option>
+                  <option value="">Tüm Etiketler</option>
                   {allTags.map((tag) => (
                     <option key={tag} value={tag}>
                       {tag}
@@ -149,7 +149,7 @@ export default function Blog() {
                   className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1"
                 >
                   <X className="w-3 h-3" />
-                  Clear
+                  Temizle
                 </button>
               )}
             </div>
@@ -167,21 +167,21 @@ export default function Blog() {
           ) : filteredPosts.length === 0 ? (
             <div className="text-center py-24">
               <BookOpen className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <p className="text-muted-foreground text-lg mb-2">No posts found</p>
+              <p className="text-muted-foreground text-lg mb-2">Yazı bulunamadı</p>
               {hasFilters && (
                 <button
                   onClick={clearFilters}
                   className="text-sm text-primary hover:text-primary/80 transition-colors"
                 >
-                  Clear filters
+                  Filtreleri temizle
                 </button>
               )}
             </div>
           ) : (
             <>
               <p className="text-sm text-muted-foreground mb-6">
-                {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"}
-                {hasFilters && " matching your filters"}
+                {filteredPosts.length} yazı
+                {hasFilters && " filtrenizle eşleşiyor"}
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredPosts.map((post) => {
