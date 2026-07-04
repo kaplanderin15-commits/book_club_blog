@@ -1,0 +1,12 @@
+[build]
+  command = "pnpm install && pnpm run build:client"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback for wouter client-side routes (/blog, /editor, etc.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
